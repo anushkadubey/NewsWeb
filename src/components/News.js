@@ -51,7 +51,7 @@ const News=(props)=>{
 
   return (
       <div className="container my-3">
-        <h1 className="text-center" style={{ margin: "80px 0px 20px" }}> NewsMan - Top {capitalizeFirstLetter(props.category)} Headlines</h1>
+        <h1 className="text-center news-headline" style={{ margin: "80px 0px 20px" }}> NewsMan - Top {capitalizeFirstLetter(props.category)} Headlines</h1>
         {loading && <Spinner />}
         <InfiniteScroll dataLength={articles.length? articles.length:0} next={fetchMoreData} hasMore={articles.length? articles.length:0 !== totalResults} loader={<Spinner/>}>
         <div className="row">
@@ -77,7 +77,7 @@ const News=(props)=>{
 }
 
 News.defaultProps = {
-  country: "in",
+  country: "us",
   pageSize: 6,
   category: "general",
 };
